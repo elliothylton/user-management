@@ -1,0 +1,24 @@
+{
+  "name": "user-management",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "User management dashboard built with React 18, Fluent UI v9, and htm tagged-template syntax (no JSX, no build-time transpilation required).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fluentui/react-components": "9.54.0",
+    "htm": "3.1.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.10"
+  },
+  "overrides": {
+    "@fluentui/react-motion": "9.15.0"
+  }
+}
