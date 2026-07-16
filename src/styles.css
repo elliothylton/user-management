@@ -2441,6 +2441,20 @@ table.data-table td.applicant-td {
   background: linear-gradient(180deg, #fbfcfe 0%, #f4f7fb 100%);
   border-bottom: 1px solid #e8ecf3;
 }
+/* Breadcrumb row with the close button pinned to the top-right corner. */
+.flyout-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.user-details-header .flyout-topbar .profile-breadcrumb {
+  margin-bottom: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.flyout-topbar > .fui-Button { flex-shrink: 0; }
 /* Pivot tabs live in the header on both flyouts — consistent spacing below
  * the identity row and above the header's bottom border. */
 .user-details-header .profile-tabs.ud-tabs {
@@ -2464,11 +2478,6 @@ table.data-table td.applicant-td {
   top: 0; left: 0; right: 0;
   height: 4px;
   background: linear-gradient(90deg, #0f6cbd 0%, #2899f5 50%, #6a3bb6 100%);
-}
-.survey-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
 }
 /* Read-only status pill in the application flyout header. Purely a display
  * badge — icon + label, color-coded by status. */

@@ -2424,27 +2424,26 @@ function ProfilePage({ user, onSave, onCancel, onOpenSurvey }) {
   return html`
     <${React.Fragment}>
       <${DrawerHeader} className="user-details-header">
-        <div class="profile-breadcrumb">
-          <${Breadcrumb} aria-label="User breadcrumb">
-            <${BreadcrumbItem}>
-              <${BreadcrumbButton} onClick=${close}>User Management<//>
+        <div class="flyout-topbar">
+          <div class="profile-breadcrumb">
+            <${Breadcrumb} aria-label="User breadcrumb">
+              <${BreadcrumbItem}>
+                <${BreadcrumbButton} onClick=${close}>User Management<//>
+              <//>
+              <${BreadcrumbDivider} />
+              <${BreadcrumbItem}>
+                <${BreadcrumbButton} current=${true}>${fullName}<//>
+              <//>
             <//>
-            <${BreadcrumbDivider} />
-            <${BreadcrumbItem}>
-              <${BreadcrumbButton} current=${true}>${fullName}<//>
-            <//>
-          <//>
+          </div>
+          <${Button}
+            appearance="subtle"
+            aria-label="Close"
+            icon=${html`<${DismissIcon} />`}
+            onClick=${close}
+          />
         </div>
-        <${DrawerHeaderTitle}
-          action=${html`
-            <${Button}
-              appearance="subtle"
-              aria-label="Close"
-              icon=${html`<${DismissIcon} />`}
-              onClick=${close}
-            />
-          `}
-        >
+        <${DrawerHeaderTitle}>
           <div class="ud-identity">
             <div class="profile-avatar">${initials(draft.firstName, draft.lastName)}</div>
             <div class="profile-title-group">
@@ -3147,34 +3146,34 @@ function SurveyPage({ user, program, registerClose, onSave, onCommit, onCancel, 
   return html`
     <${React.Fragment}>
       <${DrawerHeader} className="user-details-header survey-drawer-header">
-        <div class="profile-breadcrumb">
-          <${Breadcrumb} aria-label="Application breadcrumb">
-            <${BreadcrumbItem}>
-              <${BreadcrumbButton} onClick=${() => requestNav({ type: 'cancel' })}>User Management<//>
+        <div class="flyout-topbar">
+          <div class="profile-breadcrumb">
+            <${Breadcrumb} aria-label="Application breadcrumb">
+              <${BreadcrumbItem}>
+                <${BreadcrumbButton} onClick=${() => requestNav({ type: 'cancel' })}>User Management<//>
+              <//>
+              <${BreadcrumbDivider} />
+              <${BreadcrumbItem}>
+                <${BreadcrumbButton} onClick=${() => requestNav({ type: 'profile' })}>${fullName}<//>
+              <//>
+              <${BreadcrumbDivider} />
+              <${BreadcrumbItem}>
+                <${BreadcrumbButton} current=${true}>${appName}<//>
+              <//>
             <//>
-            <${BreadcrumbDivider} />
-            <${BreadcrumbItem}>
-              <${BreadcrumbButton} onClick=${() => requestNav({ type: 'profile' })}>${fullName}<//>
-            <//>
-            <${BreadcrumbDivider} />
-            <${BreadcrumbItem}>
-              <${BreadcrumbButton} current=${true}>${appName}<//>
-            <//>
-          <//>
+          </div>
+          <${Button}
+            appearance="subtle"
+            aria-label="Close"
+            icon=${html`<${DismissIcon} />`}
+            onClick=${() => requestNav({ type: 'profile' })}
+          />
         </div>
         <${DrawerHeaderTitle}
           action=${html`
-            <div class="survey-header-actions">
-              <div class=${`survey-header-status status-${currentStatus.toLowerCase().replace(/\s+/g, '-')}`} aria-label=${`Application status: ${currentStatus}`}>
-                <${StatusIcon} value=${currentStatus} />
-                <span class="survey-header-status-text">${currentStatus}</span>
-              </div>
-              <${Button}
-                appearance="subtle"
-                aria-label="Close"
-                icon=${html`<${DismissIcon} />`}
-                onClick=${() => requestNav({ type: 'profile' })}
-              />
+            <div class=${`survey-header-status status-${currentStatus.toLowerCase().replace(/\s+/g, '-')}`} aria-label=${`Application status: ${currentStatus}`}>
+              <${StatusIcon} value=${currentStatus} />
+              <span class="survey-header-status-text">${currentStatus}</span>
             </div>
           `}
         >
